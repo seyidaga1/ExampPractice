@@ -1,0 +1,11 @@
+﻿using ExampPractice.ViewModels.Profession;
+
+namespace ExampPractice.Services.Interfaces
+{
+    public interface IProfessionService
+    {
+        Task<IEnumerable<ProfessionUIVM>> GetAllAsync();
+        Task<IEnumerable<ProfessionVM>> GetAllAdminAsync();
+        Task<ProfessionDetailVM> GetByIdAsync(int id);
+    }
+}

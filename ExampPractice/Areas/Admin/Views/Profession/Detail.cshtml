@@ -1,0 +1,12 @@
+﻿@using ExampPractice.ViewModels.Profession
+@model ProfessionDetailVM
+
+<div class="card" style="width: 18rem;">
+    <div class="card-body">
+        <h2 class="card-title"><b>Id :</b>@Model.Id</h2>
+        <h3 class="card-title"><b>Name :</b>@Model.Name</h3>
+        <h4 class="card-title"><b>Created Date :</b>@Model.CreatedAt</h4>
+        
+        <a asp-action="Index" class="btn btn-primary">Go Back</a>
+    </div>
+</div>
