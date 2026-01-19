@@ -1,5 +1,6 @@
 ﻿using ExampPractice.Models;
 using ExampPractice.ViewModels.Profession;
+using Microsoft.AspNetCore.Mvc.Rendering;
 
 namespace ExampPractice.Services.Interfaces
 {
@@ -15,6 +16,6 @@ namespace ExampPractice.Services.Interfaces
 
         Task UpdateAsync(int id, ProfessionUpdateVM model);
 
-        Task GetAllSelectedItems();
+        Task<SelectList> GetAllSelectedItems();
     }
 }

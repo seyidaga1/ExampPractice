@@ -2,6 +2,7 @@
 using ExampPractice.Models;
 using ExampPractice.Services.Interfaces;
 using ExampPractice.ViewModels.Profession;
+using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
 
 namespace ExampPractice.Services
@@ -86,9 +87,12 @@ namespace ExampPractice.Services
             await _context.SaveChangesAsync();
         }
 
-        public Task GetAllSelectedItems()
+        public async Task<SelectList> GetAllSelectedItems()
         {
-            return 
+            var datas = await _context.Professions.Include(m=>m.Members).ToListAsync();
+
+            return new SelectList(datas, "Id", "Name");
+           
         }
     }
 }

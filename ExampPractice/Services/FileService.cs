@@ -4,14 +4,14 @@ namespace ExampPractice.Services
 {
     public class FileService : IFileService
     {
-        private readonly IFileService _fileService;
-        private readonly IProfessionService _professionService;
+       
+      
         private readonly IWebHostEnvironment _env;
 
-        public FileService(IFileService fileService, IProfessionService professionService, IWebHostEnvironment env)
+        public FileService( IWebHostEnvironment env)
         {
-            _fileService = fileService;
-            _professionService = professionService;
+         
+    
             _env = env;
         }
 
@@ -26,7 +26,7 @@ namespace ExampPractice.Services
             return Guid.NewGuid().ToString() + "_" + fileName;
         }
 
-        public async Task UploadAsync(IFormFile file,string path,string fileName)
+        public async Task UploadAsync(IFormFile file,string path)
         {
             using FileStream stream = new FileStream(path, FileMode.Create);
 

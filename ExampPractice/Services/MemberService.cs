@@ -9,15 +9,32 @@ namespace ExampPractice.Services
     public class MemberService : IMemberService
     {
         private readonly AppDbContext _context;
+        private readonly IFileService _fileService;
 
-        public MemberService(AppDbContext context)
+        public MemberService(AppDbContext context,IFileService fileService)
         {
             _context = context;
+            _fileService = fileService;
+            
         }
 
-        public Task CreateAsync(MemberCreateVM model)
+        public async Task CreateAsync(MemberCreateVM model)
         {
-            
+            var fileName = _fileService.GenerateUniqueFilename(model.Image.FileName);
+            var path = _fileService.GeneratePath("assets/images", fileName);
+            await _fileService.UploadAsync(model.Image, path);
+
+            Member member = new Member
+            {
+                FullName = model.FullName,
+                Image = fileName,
+                Description = model.Description,
+                ProfessionId = model.ProfessionId
+
+            };
+
+            await _context.Members.AddAsync(member);
+            await _context.SaveChangesAsync();
         }
 
         public async Task DeleteAsync(int id)

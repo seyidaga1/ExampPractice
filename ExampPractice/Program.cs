@@ -17,6 +17,7 @@ builder.Services.AddDbContext<AppDbContext>(options =>
 
 builder.Services.AddScoped<IProfessionService, ProfessionService>();
 builder.Services.AddScoped<IMemberService, MemberService>();
+builder.Services.AddScoped<IFileService, FileService>();
 
 var app = builder.Build();
 
