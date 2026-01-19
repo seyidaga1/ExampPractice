@@ -6,5 +6,7 @@ namespace ExampPractice.Services.Interfaces
     {
         Task<IEnumerable<MemberUIVM>> GetAllAsync();
         Task<IEnumerable<MemberVM>> GetAllAdminAsync();
+
+        Task<MemberDetailVM> GetByIdAsync(int id);
     }
 }

@@ -1,4 +1,5 @@
 ﻿using ExampPractice.Data;
+using ExampPractice.Models;
 using ExampPractice.Services.Interfaces;
 using ExampPractice.ViewModels.Member;
 using Microsoft.EntityFrameworkCore;
@@ -37,6 +38,21 @@ namespace ExampPractice.Services
                 Profession = m.Profession.Name
             }).ToListAsync();
             return members;
+        }
+
+        public async Task<MemberDetailVM> GetByIdAsync(int id)
+        {
+            var member = await _context.Members.Include(m => m.Profession).FirstOrDefaultAsync(m=>m.Id==id);
+
+            return new MemberDetailVM
+            {
+                Id = member.Id,
+                FullName = member.FullName,
+                Image = member.Image,
+                Description = member.Description,
+                Profession = member.Profession.Name
+            };
+
         }
     }
 }

@@ -21,9 +21,9 @@
                 <td><img src="~/assets/images/@item.Image" alt="Alternate Text" /></td>
                 <td>@item.CreatedAt</td>    
                 <td>
-                    <a asp-action="Detail" asp-controller="Member" type="button" class="btn btn-info">Detail</a>
-                    <a asp-action="Update" asp-controller="Member" type="button" class="btn btn-info">Update</a>
-                    <a asp-action="Delete" asp-controller="Member" type="button" class="btn btn-info">Delete</a>
+                    <a asp-action="Detail" asp-controller="Member" asp-route-id="@item.Id" type="button" class="btn btn-info">Detail</a>
+                    <a asp-action="Update" asp-controller="Member" asp-route-id="@item.Id" type="button" class="btn btn-info">Update</a>
+                    <a asp-action="Delete" asp-controller="Member" asp-route-id="@item.Id" type="button" class="btn btn-info">Delete</a>
 
                 </td>
 

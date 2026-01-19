@@ -1,0 +1,13 @@
+﻿@using ExampPractice.ViewModels.Member
+@model MemberDetailVM
+
+<div class="card" style="width: 18rem;">
+    <img class="card-img-top" src="~/assets/images/@Model.Image" alt="Card image cap">
+    <div class="card-body">
+        <h3 class="card-title">@Model.Id</h3>
+        <h3 class="card-title">@Model.FullName</h3>
+        <h3 class="card-title">@Model.Profession</h3>
+        <h5 class="card-title">@Model.Description</h5>
+        <a asp-action="Index" class="btn btn-primary">Go Back</a>
+    </div>
+</div>

@@ -29,8 +29,20 @@ namespace ExampPractice.Areas.Admin.Controllers
                 return NotFound();
             }
 
-
             return View(profession);
+        }
+
+        public async Task<IActionResult> Delete(int id)
+        {
+            var profession = await _professionService.GetByIdAsync(id);
+
+            if (profession is null)
+            {
+                return NotFound();
+            }
+
+            await _professionService.DeleteAsync(id);
+            return RedirectToAction("Index");
         }
     }
 }

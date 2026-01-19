@@ -19,5 +19,17 @@ namespace ExampPractice.Areas.Admin.Controllers
             var members = await _memberService.GetAllAdminAsync();
             return View(members);
         }
+
+        public async Task<IActionResult> Detail(int id)
+        {
+            var member = await _memberService.GetByIdAsync(id);
+
+            if (member is null)
+            {
+                return NotFound();
+            }
+
+            return View(member);
+        }
     }
 }

@@ -7,5 +7,7 @@ namespace ExampPractice.Services.Interfaces
         Task<IEnumerable<ProfessionUIVM>> GetAllAsync();
         Task<IEnumerable<ProfessionVM>> GetAllAdminAsync();
         Task<ProfessionDetailVM> GetByIdAsync(int id);
+
+        Task DeleteAsync(int id);
     }
 }

@@ -53,5 +53,14 @@ namespace ExampPractice.Services
 
             return (professions);
         }
+
+        public async Task DeleteAsync(int id)
+        {
+            var profession = await _context.Professions.FindAsync(id);
+
+            _context.Remove(profession);
+            await _context.SaveChangesAsync();
+
+        }
     }
 }
