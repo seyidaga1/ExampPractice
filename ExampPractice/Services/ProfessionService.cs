@@ -1,4 +1,5 @@
 ﻿using ExampPractice.Data;
+using ExampPractice.Models;
 using ExampPractice.Services.Interfaces;
 using ExampPractice.ViewModels.Profession;
 using Microsoft.EntityFrameworkCore;
@@ -61,6 +62,33 @@ namespace ExampPractice.Services
             _context.Remove(profession);
             await _context.SaveChangesAsync();
 
+        }
+
+        public async Task CreateAsync(ProfessionCreateVM model)
+        {
+
+            var profession = new Profession
+            {
+                Name = model.Name
+            };
+
+            _context.Professions.AddAsync(profession);
+            await _context.SaveChangesAsync();
+        }
+
+        public async Task UpdateAsync(int id, ProfessionUpdateVM model)
+        {
+            var profession = await _context.Professions.FindAsync(id);
+
+            profession.Name = model.Name;
+
+            _context.Professions.Update(profession);
+            await _context.SaveChangesAsync();
+        }
+
+        public Task GetAllSelectedItems()
+        {
+            return 
         }
     }
 }

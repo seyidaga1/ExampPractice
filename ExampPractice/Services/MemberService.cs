@@ -15,6 +15,19 @@ namespace ExampPractice.Services
             _context = context;
         }
 
+        public Task CreateAsync(MemberCreateVM model)
+        {
+            
+        }
+
+        public async Task DeleteAsync(int id)
+        {
+            var member = await _context.Members.FindAsync(id);
+
+            _context.Remove(member);
+            await _context.SaveChangesAsync();
+        }
+
         public async Task<IEnumerable<MemberVM>> GetAllAdminAsync()
         {
             var members = await _context.Members.Select(m => new MemberVM

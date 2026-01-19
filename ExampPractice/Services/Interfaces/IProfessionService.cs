@@ -1,4 +1,5 @@
-﻿using ExampPractice.ViewModels.Profession;
+﻿using ExampPractice.Models;
+using ExampPractice.ViewModels.Profession;
 
 namespace ExampPractice.Services.Interfaces
 {
@@ -9,5 +10,11 @@ namespace ExampPractice.Services.Interfaces
         Task<ProfessionDetailVM> GetByIdAsync(int id);
 
         Task DeleteAsync(int id);
+
+        Task CreateAsync(ProfessionCreateVM model);
+
+        Task UpdateAsync(int id, ProfessionUpdateVM model);
+
+        Task GetAllSelectedItems();
     }
 }

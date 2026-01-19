@@ -8,5 +8,8 @@ namespace ExampPractice.Services.Interfaces
         Task<IEnumerable<MemberVM>> GetAllAdminAsync();
 
         Task<MemberDetailVM> GetByIdAsync(int id);
+        Task DeleteAsync(int id);
+        Task CreateAsync(MemberCreateVM model);
+        
     }
 }

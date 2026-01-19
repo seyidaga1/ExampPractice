@@ -9,6 +9,7 @@ namespace ExampPractice.Areas.Admin.Controllers
     {
         private readonly IMemberService _memberService;
 
+
         public MemberController(IMemberService memberService)
         {
             _memberService = memberService;
@@ -31,5 +32,24 @@ namespace ExampPractice.Areas.Admin.Controllers
 
             return View(member);
         }
+
+        public async Task<IActionResult> Delete(int id)
+        {
+            var member = await _memberService.GetByIdAsync(id);
+            if (member is null)
+            {
+                return NotFound();
+            }
+
+            await _memberService.DeleteAsync(id);
+            return RedirectToAction("Index");
+        }
+
+        public async Task<IActionResult> Create()
+        {
+            ViewBag.Profession = 
+            return View();
+        }
+
     }
 }
